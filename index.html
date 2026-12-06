@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Offline-fähiges One Piece TCG Sammelspiel">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Grand Line Collector</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brand-mark">☠</div><div><b>GRAND LINE</b><small>COLLECTOR</small></div></div><div class="wallet"><span>🪙 <b id="coins">500</b></span><span>⭐ <b id="xp">0</b></span></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">DEIN ABENTEUER BEGINNT</span><h1>Werde zum<br><em>Kartenkönig.</em></h1><p>Öffne Booster, vervollständige Sets und entdecke legendäre Schätze der Grand Line.</p><button class="primary" data-go="packs">Booster öffnen <span>→</span></button></div><div class="hero-art"><div class="sun"></div><div class="hero-card"><div class="card-top"><span>LEADER</span><b>06</b></div><div class="silhouette">☠</div><div class="hero-card-name">THE NEXT<br>ADVENTURE</div><div class="card-bottom">GRAND LINE • COLLECTOR</div></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="home">⌂<span>Start</span></button><button class="tab" data-tab="packs">▣<span>Booster</span></button><button class="tab" data-tab="collection">▤<span>Sammlung</span></button><button class="tab" data-tab="missions">⚑<span>Missionen</span></button></nav>
+<section id="home" class="page active">
+ <div class="section-head"><div><span class="eyebrow">DEIN FORTSCHRITT</span><h2>Sammler-Logbuch</h2></div><span class="level" id="level">LEVEL 1</span></div>
+ <div class="stats"><article><small>KARTEN</small><strong id="owned">0</strong><span>gesammelt</span></article><article><small>SETS</small><strong id="sets">0%</strong><span>Fortschritt</span></article><article><small>BOOSTER</small><strong id="opened">0</strong><span>geöffnet</span></article></div>
+ <div class="progress-card"><div class="progress-line"><b>Sammlungsfortschritt</b><span id="progress-label">0 / 24</span></div><div class="track"><i id="progress-bar"></i></div><p>Jede Karte bringt dich deinem Ziel näher.</p></div>
+ <div class="section-head"><div><span class="eyebrow">JEDEN TAG EIN SCHRITT</span><h2>Tagesbelohnung</h2></div></div>
+ <div class="daily-card"><div class="daily-icon">🎁</div><div><b>Gratis Tagesbonus</b><p>100 Münzen für deine nächste Reise.</p></div><button id="daily" class="secondary">Abholen</button></div>
+ <div class="section-head"><div><span class="eyebrow">DEIN LETZTER FUND</span><h2>Zuletzt gezogen</h2></div></div><div id="recent" class="recent-empty">Noch keine Karten gezogen. Dein erstes Abenteuer wartet!</div>
+</section>
+<section id="packs" class="page">
+ <div class="section-head"><div><span class="eyebrow">DIE KISTE IST GEÖFFNET</span><h2>Booster-Shop</h2></div><span class="pill">3 Karten / Pack</span></div>
+ <div class="pack-grid">
+  <article class="pack-card red"><div class="pack-glow"></div><div class="pack-symbol">☠</div><span>STARTER SET</span><h3>East Blue<br>Voyage</h3><small>3 Karten • 100 Münzen</small><button class="primary buy" data-pack="east">Öffnen · 100 🪙</button></article>
+  <article class="pack-card purple"><div class="pack-glow"></div><div class="pack-symbol">⚓</div><span>ERWEITERUNG</span><h3>New World<br>Legends</h3><small>3 Karten • 180 Münzen</small><button class="primary buy" data-pack="new">Öffnen · 180 🪙</button></article>
+ </div>
+ <div class="info-note">✨ Jede Packung enthält mindestens eine seltene Karte (R oder höher). Nach 10 Packungen ist eine SR garantiert. Die Ziehungen sind zufällig und dienen nur dem Spielspaß.</div>
+</section>
+<section id="collection" class="page">
+ <div class="section-head"><div><span class="eyebrow">ALLE DEINE SCHÄTZE</span><h2>Kartensammlung</h2></div><span class="pill" id="collection-count">0 / 24</span></div>
+ <div class="filters"><input id="search" placeholder="Karte suchen …"><select id="rarity"><option value="all">Alle Seltenheiten</option><option>Leader</option><option>Common</option><option>Rare</option><option>Super Rare</option><option>Secret Rare</option><option>Manga Rare</option></select></div>
+ <div id="card-grid" class="card-grid"></div>
+</section>
+<section id="missions" class="page">
+ <div class="section-head"><div><span class="eyebrow">KLEINE ZIELE, GROSSE BEUTE</span><h2>Missionen</h2></div><span class="pill">Tägliche Aufgaben</span></div>
+ <div id="mission-list" class="mission-list"></div>
+</section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-panel"><button class="close" id="close">×</button><span class="eyebrow">BOOSTER ERFOLGREICH GEÖFFNET</span><h2>Deine neuen Karten</h2><div id="pulls" class="pulls"></div><button class="primary" id="done">Weiter sammeln</button></div></div>
+<footer>GRAND LINE COLLECTOR <span>Fan-made Sammelprojekt · keine offizielle Bandai-App</span></footer>
+<script src="app.js"></script>
+</body></html>
